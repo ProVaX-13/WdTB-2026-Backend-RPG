@@ -10,4 +10,12 @@ public interface GameCharacterRepository extends JpaRepository<GameCharacter, Lo
 
     @Query("SELECT c FROM GameCharacter c WHERE c.gameSystem.systemName = :systemName")
     List<GameCharacter> findByGameSystemCharacterName(@Param("systemName") String systemName);
+
+    @Query("""
+        SELECT DISTINCT c
+        FROM CharacterItem ci
+        JOIN ci.gameCharacter c
+        WHERE ci.isEquipped = true
+        """)
+    List<GameCharacter> findCharactersWithEquippedItems();
 }
