@@ -38,7 +38,7 @@ public class CharacterItem {
 
     public Long getId() { return id; }
     public GameCharacter getGameCharacter() { return gameCharacter; }
-    public Item getItem() { return getItem(); }
+    public Item getItem() { return item; }
     public Integer getQuantity() { return quantity; }
     public Boolean getIsEquipped() { return isEquipped; }
 }

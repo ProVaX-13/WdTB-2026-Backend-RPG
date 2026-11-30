@@ -18,4 +18,20 @@ public interface GameCharacterRepository extends JpaRepository<GameCharacter, Lo
         WHERE ci.isEquipped = true
         """)
     List<GameCharacter> findCharactersWithEquippedItems();
+
+    @Query("""
+            select c.gameSystem.systemName as systemName,
+                   count(c) as characterCount,
+                   avg(c.characterLevel) as avgLevel
+            from GameCharacter c
+            group by c.gameSystem.systemName
+            order by count(c) desc
+            """)
+    List<SystemPopularity> findSystemPopularity();
+
+    interface SystemPopularity {
+        String getSystemName();
+        Long getCharacterCount();
+        Double getAvgLevel();
+    }
 }
