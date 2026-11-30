@@ -6,5 +6,5 @@ import java.util.List;
 
 public interface SkillRepository extends JpaRepository<Skill, Long> {
 
-    List<Skill> findByGameSystem_CharacterNameOrderByBaseValueDesc(String characterName);
+    List<Skill> findByGameSystem_SystemNameOrderByBaseValueDesc(String systemName);
 }
