@@ -10,4 +10,20 @@ public interface GameCharacterRepository extends JpaRepository<GameCharacter, Lo
 
     @Query("SELECT c FROM GameCharacter c WHERE c.gameSystem.systemName = :systemName")
     List<GameCharacter> findByGameSystemCharacterName(@Param("systemName") String systemName);
+
+    @Query("""
+            select c.gameSystem.characterName as systemName,
+                   count(c) as characterCount,
+                   avg(c.characterLevel) as avgLevel
+            from GameCharacter c
+            group by c.gameSystem.characterName
+            order by count(c) desc
+            """)
+    List<SystemPopularity> findSystemPopularity();
+
+    interface SystemPopularity {
+        String getSystemName();
+        Long getCharacterCount();
+        Double getAvgLevel();
+    }
 }
